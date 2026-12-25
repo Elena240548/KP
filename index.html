@@ -4,129 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Финансовый директор на аутсорсе | Медицинские конгрессы и форумы</title>
-    <!-- Подключение Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключение шрифта Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Подключение Chart.js для визуализации -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#060E1F',
-                            900: '#0B172E',
-                            800: '#132444',
-                            700: '#1D3561',
-                        },
-                        emerald: {
-                            500: '#10B981',
-                            600: '#059669',
-                        },
-                        amber: {
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Кастомные стили для ползунков и печати */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type="range"]::-webkit-slider-runnable-track {
-            height: 8px;
-            border-radius: 999px;
-            background: #1D3561;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            margin-top: -6px;
-            background-color: #10B981;
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            border: 3px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-            transition: transform 0.15s ease;
-        }
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-
-        /* Стили для печати в PDF */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            section {
-                break-inside: avoid;
-                page-break-inside: avoid;
-                padding-top: 1.5rem !important;
-                padding-bottom: 1.5rem !important;
-            }
-            .bg-navy-950, .bg-navy-900, .bg-navy-800 {
-                background-color: #0B172E !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-        }
-    </style>
+    <meta name="description" content="Финансовый директор на аутсорсе для организаторов медицинских конгрессов и форумов. Управление деньгами, рентабельностью и бюджетами мероприятий.">
+    <meta property="og:title" content="FinMed Events | Финансовый директор для медицинских конгрессов">
+    <meta property="og:description" content="Финансовый директор на аутсорсе для организаторов медицинских конгрессов и форумов. Управление деньгами, рентабельностью и бюджетами мероприятий.">
+    <meta property="og:image" content="https://cfo-bardinaelena.ru/assets/finmed-events.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <link rel="stylesheet" href="/assets/site.css">
+    <script id="chartLibrary" src="/assets/chart.umd.min.js" async></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white">
 
     <!-- Навигация -->
     <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-navy-800 text-white no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="w-9 h-9 shrink-0 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-lg">
                     F<span class="text-white">M</span>
                 </div>
-                <div>
-                    <span class="font-bold tracking-tight text-white block leading-none">FinMed Events</span>
-                    <span class="text-[11px] text-slate-400 uppercase tracking-wider">Fractional CFO для медконгрессов</span>
-                </div>
+                <span class="font-bold tracking-tight text-white leading-none whitespace-nowrap">FinMed Events</span>
             </div>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-                <a href="#pains" class="hover:text-emerald-400 transition-colors">Специфика отрасли</a>
-                <a href="#calculator" class="hover:text-emerald-400 transition-colors">Калькулятор разрывов</a>
-                <a href="https://currency.cfo-bardinaelena.ru" class="hover:text-emerald-400 transition-colors">Валютный калькулятор</a>
-                <a href="#pnl" class="hover:text-emerald-400 transition-colors">Анализ P&amp;L форума</a>
-                <a href="#roadmap" class="hover:text-emerald-400 transition-colors">План на 90 дней</a>
-                <a href="#tariffs" class="hover:text-emerald-400 transition-colors">Форматы работы</a>
+            <nav id="siteNavigation" aria-label="Разделы сайта" class="hidden absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-navy-950 px-4 py-3 border-b border-navy-800 lg:static lg:flex lg:max-h-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:border-0 lg:items-center lg:gap-3 xl:gap-6 text-sm lg:text-xs xl:text-sm font-medium text-slate-300">
+                <a href="#pains" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">Специфика отрасли</a>
+                <a href="#calculator" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">Калькулятор разрывов</a>
+                <a href="https://currency.cfo-bardinaelena.ru" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">Валютный калькулятор</a>
+                <a href="#pnl" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">Анализ P&amp;L форума</a>
+                <a href="#roadmap" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">План на 90 дней</a>
+                <a href="#tariffs" class="block px-2 py-2 lg:p-0 hover:text-emerald-400 transition-colors">Форматы работы</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
                 <button onclick="window.print()" title="Сохранить КП в PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-navy-700 transition-colors">
                     <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                     PDF / Печать
                 </button>
-                <a href="#booking" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20">
+                <a href="#booking" class="px-2.5 sm:px-4 py-2 rounded-lg text-center leading-tight sm:whitespace-nowrap bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20">
                     Обсудить задачи
                 </a>
+                <button id="siteMenuButton" type="button" aria-label="Меню" aria-expanded="false" aria-controls="siteNavigation" class="lg:hidden w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-navy-700 bg-navy-800 text-white">
+                    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
             </div>
         </div>
     </header>
@@ -167,7 +85,7 @@
                 <!-- Ключевые метрики эффективности -->
                 <div class="lg:col-span-5">
                     <div class="bg-navy-900/90 border border-navy-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
-                        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-5">Результаты внедрения в мед-ивентах</h3>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-5">К чему стремимся</h3>
                         <div class="space-y-5">
                             <div class="p-4 rounded-xl bg-navy-800/60 border border-navy-700/60 flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">+14%</div>
@@ -184,9 +102,9 @@
                                 </div>
                             </div>
                             <div class="p-4 rounded-xl bg-navy-800/60 border border-navy-700/60 flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold shrink-0">3х</div>
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold shrink-0">3×</div>
                                 <div>
-                                    <div class="font-bold text-white text-base">Дешевле штатного CFO</div>
+                                    <div class="font-bold text-white text-base">Ниже расходы на функцию CFO</div>
                                     <p class="text-xs text-slate-400 mt-0.5">вы платите только за конкретные задачи и внедрение инструментов, без ФОТ и налогов</p>
                                 </div>
                             </div>
@@ -294,11 +212,11 @@
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <label for="avgBudget" class="text-sm font-medium text-slate-200">Средний бюджет (выручка) одного мероприятия</label>
-                            <span id="avgBudgetVal" class="text-lg font-bold text-emerald-400 bg-navy-800 px-3 py-1 rounded-lg">6.5 млн ₽</span>
+                            <span id="avgBudgetVal" class="text-lg font-bold text-emerald-400 bg-navy-800 px-3 py-1 rounded-lg">6,5 млн ₽</span>
                         </div>
                         <input type="range" id="avgBudget" min="1.5" max="25" step="0.5" value="6.5" class="w-full">
                         <div class="flex justify-between text-xs text-slate-500 mt-1">
-                            <span>1.5 млн ₽</span>
+                            <span>1,5 млн ₽</span>
                             <span>12 млн ₽</span>
                             <span>25 млн ₽</span>
                         </div>
@@ -336,7 +254,7 @@
                 <!-- Результаты расчета -->
                 <div class="lg:col-span-5 bg-gradient-to-br from-navy-800 to-navy-900 border border-navy-700 rounded-2xl p-6 sm:p-8 shadow-xl">
                     <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Годовой оборот портфеля</div>
-                    <div id="totalRevenueOut" class="text-3xl font-extrabold text-white mb-6">78.0 млн ₽</div>
+                    <div id="totalRevenueOut" class="text-3xl font-extrabold text-white mb-6">78,0 млн ₽</div>
 
                     <div class="space-y-4">
                         <div class="p-4 rounded-xl bg-navy-950/70 border border-amber-500/30">
@@ -344,7 +262,7 @@
                                 <span class="text-xs font-medium text-amber-400 uppercase tracking-wide">Заморожено в дебиторке</span>
                                 <span class="text-xs text-slate-400">постоянно вне оборота</span>
                             </div>
-                            <div id="frozenCashOut" class="text-2xl font-bold text-white mt-1">8.33 млн ₽</div>
+                            <div id="frozenCashOut" class="text-2xl font-bold text-white mt-1">8,33 млн ₽</div>
                             <p class="text-xs text-slate-400 mt-1">средний объем денег, который вы вынуждены перекрывать своими резервами или дорогими кредитами</p>
                         </div>
 
@@ -353,14 +271,14 @@
                                 <span class="text-xs font-medium text-slate-300 uppercase tracking-wide">Стоимость обслуживания разрыва</span>
                                 <span class="text-xs text-slate-400">при ставке 22% годовых</span>
                             </div>
-                            <div id="interestCostOut" class="text-xl font-bold text-amber-400 mt-1">1.83 млн ₽ / год</div>
+                            <div id="interestCostOut" class="text-xl font-bold text-amber-400 mt-1">1,83 млн ₽ / год</div>
                         </div>
 
                         <div class="p-5 rounded-xl bg-emerald-500/15 border border-emerald-500/40">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-emerald-400 uppercase tracking-wide">Потенциал возврата чистой прибыли</span>
                             </div>
-                            <div id="profitGainOut" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">+ 7.41 млн ₽ / год</div>
+                            <div id="profitGainOut" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">+ 7,41 млн ₽ / год</div>
                             <p class="text-xs text-slate-300 mt-1.5">
                                 за счет устранения перерасходов по сметам (7-9%), оптимизации налоговой нагрузки и сокращения стоимости оборотного капитала
                             </p>
@@ -400,10 +318,10 @@
             <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="px-6 py-4 bg-navy-950 text-white flex justify-between items-center">
                     <span class="font-bold text-sm" id="pnlTableTitle">Сценарий 1: Учет по оплатам в разрозненных таблицах</span>
-                    <span id="pnlBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Потеря 13.5% маржи</span>
+                    <span id="pnlBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Потеря 13,5% маржи</span>
                 </div>
 
-                <div class="divide-y divide-slate-100 text-sm">
+                <div id="pnlRows" class="divide-y divide-slate-100 text-sm">
                     <div class="px-6 py-3.5 flex justify-between items-center bg-slate-50/70 font-bold text-navy-950">
                         <span>Выручка мероприятия (спонсорские пакеты + оргвзносы)</span>
                         <span id="pnlRev">8 500 000 ₽</span>
@@ -436,7 +354,7 @@
                         <span>Чистая прибыль проекта (Net Profit)</span>
                         <div class="text-right">
                             <span id="pnlNetProfit" class="text-amber-600 text-lg">380 000 ₽</span>
-                            <span id="pnlMarginPct" class="block text-xs font-semibold text-slate-500">Рентабельность: 4.5%</span>
+                            <span id="pnlMarginPct" class="block text-xs font-semibold text-slate-500">Рентабельность: 4,5%</span>
                         </div>
                     </div>
                 </div>
@@ -445,19 +363,20 @@
             <!-- График и пояснение -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <h4 class="text-sm font-bold text-navy-950 mb-4">Структура распределения выручки (8.5 млн ₽)</h4>
+                    <h4 class="text-sm font-bold text-navy-950 mb-4">Структура распределения выручки (8,5 млн ₽)</h4>
                     <div class="h-64 relative">
                         <canvas id="pnlChart"></canvas>
+                        <p id="pnlChartFallback" class="absolute inset-0 grid place-items-center text-center text-sm text-slate-500">График недоступен. Все суммы есть в отчёте.</p>
                     </div>
                 </div>
 
                 <div id="pnlInsightBox" class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-slate-800">
                     <div class="font-bold text-amber-800 mb-1.5 flex items-center gap-2">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        Где потеряны 1.15 млн ₽ на одном форуме:
+                        Где потеряны 1,15 млн ₽ на одном форуме:
                     </div>
                     <p class="text-slate-700 leading-relaxed">
-                        Менеджер видел в своей таблице маржу 2.55 млн ₽, но не учел допсоглашения застройщика в ночь монтажа, переплату за авиабилеты спикерам в последний момент, косвенные расходы офиса и повышенные налоги при выплатах гонораров.
+                        Менеджер видел в своей таблице маржу 2,55 млн ₽, но не учел допсоглашения застройщика в ночь монтажа, переплату за авиабилеты спикерам в последний момент, косвенные расходы офиса и повышенные налоги при выплатах гонораров.
                     </p>
                 </div>
             </div>
@@ -538,14 +457,11 @@
                         </li>
                     </ul>
                 </div>
-                <div class="text-xs font-semibold text-emerald-600 pt-4 border-t border-slate-100">Окупаемость: от 1.5 месяцев</div>
+                <div class="text-xs font-semibold text-emerald-600 pt-4 border-t border-slate-100">Окупаемость: от 1,5 месяцев</div>
             </div>
 
-            <!-- Тариф 2 (Рекомендуемый) -->
+            <!-- Тариф 2 -->
             <div onclick="selectTariff('optimal', 165000, 'Оптимальный: проектная экономика и управление маржой')" id="card-optimal" class="cursor-pointer rounded-2xl p-6 sm:p-8 border-2 border-emerald-500 bg-navy-950 text-white shadow-xl transition-all relative flex flex-col justify-between">
-                <div class="absolute -top-3.5 right-6 bg-emerald-500 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                    Выбор 80% клиентов
-                </div>
                 <div>
                     <div class="flex justify-between items-center mb-4">
                         <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-navy-800 text-emerald-400">Оптимальный</span>
@@ -662,7 +578,7 @@
         </div>
     </section>
 
-    <!-- Блок 6: Форма бронирования диагностической сессии -->
+    <!-- Блок 6: Запись на диагностику через Telegram -->
     <section id="booking" class="py-16 sm:py-24 bg-navy-950 text-white no-print">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-navy-900 border border-navy-800 rounded-3xl p-6 sm:p-12 shadow-2xl">
@@ -676,43 +592,11 @@
                     </p>
                 </div>
 
-                <form id="proposalForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                    <div class="grid sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="userName" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Ваше имя и роль</label>
-                            <input type="text" id="userName" required placeholder="Например: Елена, генеральный директор" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
-                        </div>
-                        <div>
-                            <label for="companyName" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Название агентства / компании</label>
-                            <input type="text" id="companyName" required placeholder="Например: МедКонгресс Групп" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="userContact" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Телефон или Telegram для связи</label>
-                            <input type="text" id="userContact" required placeholder="+7 (999) 000-00-00 или @username" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm">
-                        </div>
-                        <div>
-                            <label for="selectedPlanInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Выбранный формат</label>
-                            <input type="text" id="selectedPlanInput" readonly value="Оптимальный (165 000 ₽/мес)" class="w-full px-4 py-3 rounded-xl bg-navy-800/70 border border-navy-700 text-emerald-400 font-semibold text-sm cursor-not-allowed">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="userComment" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Главная финансовая задача сейчас (необязательно)</label>
-                        <textarea id="userComment" rows="3" placeholder="Например: кассовые разрывы из-за постоплат фармы 60 дней, хотим понимать реальную прибыль каждого форума..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 text-sm"></textarea>
-                    </div>
-
-                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <p class="text-xs text-slate-400">
-                            Гарантируем полную конфиденциальность. При необходимости подпишем NDA до начала встречи.
-                        </p>
-                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-emerald-500/25 shrink-0">
-                            Забронировать разбор
-                        </button>
-                    </div>
-                </form>
+                <div class="text-center">
+                    <a id="telegramContact" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-emerald-500/25">
+                        Написать в Telegram
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -730,24 +614,8 @@
         </div>
     </footer>
 
-    <!-- Модальное окно подтверждения отправки -->
-    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200">
-            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-            </div>
-            <h3 class="text-xl font-extrabold text-navy-950 mb-2">Заявка принята!</h3>
-            <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed mb-6">
-                Мы получили ваш запрос и свяжемся в ближайшее время для согласования удобного слота диагностической сессии.
-            </p>
-            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold text-sm transition-colors">
-                Вернуться к предложению
-            </button>
-        </div>
-    </div>
-
     <!-- Уведомление о копировании -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white border border-emerald-500/50 px-4 py-3 rounded-xl shadow-xl text-xs font-medium">
+    <div id="toastNotification" role="status" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white border border-emerald-500/50 px-4 py-3 rounded-xl shadow-xl text-xs font-medium">
         Резюме коммерческого предложения скопировано в буфер обмена
     </div>
 
@@ -758,8 +626,11 @@
         const postpayShareInput = document.getElementById('postpayShare');
         const delayDaysInput = document.getElementById('delayDays');
 
-        function formatMillions(num) {
-            return num.toFixed(2).replace('.', ',') + ' млн ₽';
+        function formatMillions(num, decimals = 2) {
+            return num.toLocaleString('ru-RU', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            }) + ' млн ₽';
         }
 
         function updateCalculator() {
@@ -770,7 +641,7 @@
 
             // Обновляем лейблы ползунков
             document.getElementById('eventsCountVal').textContent = `${count} шт.`;
-            document.getElementById('avgBudgetVal').textContent = `${budget.toFixed(1)} млн ₽`;
+            document.getElementById('avgBudgetVal').textContent = formatMillions(budget, 1);
             document.getElementById('postpayShareVal').textContent = `${postpayPct}%`;
             document.getElementById('delayDaysVal').textContent = `${delayDays} дней`;
 
@@ -784,7 +655,7 @@
             // Потенциал возврата чистой прибыли: 8% от оборота за счет оптимизации смет и налогов + 50% экономии на обслуживании разрывов
             const profitGain = (totalRevenue * 0.08) + (interestCost * 0.5);
 
-            document.getElementById('totalRevenueOut').textContent = `${totalRevenue.toFixed(1)} млн ₽`;
+            document.getElementById('totalRevenueOut').textContent = formatMillions(totalRevenue, 1);
             document.getElementById('frozenCashOut').textContent = formatMillions(frozenCash);
             document.getElementById('interestCostOut').textContent = `${formatMillions(interestCost)} / год`;
             document.getElementById('profitGainOut').textContent = `+ ${formatMillions(profitGain)} / год`;
@@ -796,11 +667,12 @@
 
         // --- 2. ИНТЕРАКТИВНЫЙ РАЗБОР P&L КОНГРЕССА И ГРАФИК ---
         let pnlChartInstance = null;
+        let activePnlMode = 'before';
 
         const pnlData = {
             before: {
                 title: 'Сценарий 1: Учет по оплатам в разрозненных таблицах',
-                badge: 'Потеря 13.5% маржи',
+                badge: 'Потеря 13,5% маржи',
                 badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
                 rev: '8 500 000 ₽',
                 venue: '- 3 150 000 ₽',
@@ -812,17 +684,17 @@
                 taxLabel: 'Налоговая нагрузка (неэффективные договоры с физлицами и НДС)',
                 tax: '- 580 000 ₽',
                 netProfit: '380 000 ₽',
-                marginPct: 'Рентабельность: 4.5%',
+                marginPct: 'Рентабельность: 4,5%',
                 profitRowClass: 'bg-amber-50/80',
                 netProfitClass: 'text-amber-600 text-lg',
                 chartValues: [5950, 640, 950, 580, 380], // тыс. руб: прямые косты, скрытые утечки, аллокация, налоги, прибыль
                 insightHtml: `
                     <div class="font-bold text-amber-800 mb-1.5 flex items-center gap-2">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        Где потеряны 1.15 млн ₽ на одном форуме:
+                        Где потеряны 1,15 млн ₽ на одном форуме:
                     </div>
                     <p class="text-slate-700 leading-relaxed">
-                        Менеджер видел в своей таблице маржу 2.55 млн ₽, но не учел допсоглашения застройщика в ночь монтажа, переплату за авиабилеты спикерам в последний момент, косвенные расходы офиса и повышенные налоги при выплатах гонораров.
+                        Менеджер видел в своей таблице маржу 2,55 млн ₽, но не учел допсоглашения застройщика в ночь монтажа, переплату за авиабилеты спикерам в последний момент, косвенные расходы офиса и повышенные налоги при выплатах гонораров.
                     </p>
                 `,
                 insightClass: 'p-5 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-slate-800'
@@ -841,7 +713,7 @@
                 taxLabel: 'Оптимизированная налоговая нагрузка (легитимные схемы со спикерами)',
                 tax: '- 450 000 ₽',
                 netProfit: '1 530 000 ₽',
-                marginPct: 'Рентабельность: 18.0%',
+                marginPct: 'Рентабельность: 18,0%',
                 profitRowClass: 'bg-emerald-50/90',
                 netProfitClass: 'text-emerald-600 text-lg',
                 chartValues: [5420, 150, 950, 450, 1530],
@@ -865,7 +737,7 @@
                 data: {
                     labels: ['Прямые косты ивента', 'Утечки / Резерв', 'Косвенные косты офиса', 'Налоги', 'Чистая прибыль'],
                     datasets: [{
-                        data: pnlData.before.chartValues,
+                        data: pnlData[activePnlMode].chartValues,
                         backgroundColor: ['#1D3561', '#F59E0B', '#64748B', '#94A3B8', '#10B981'],
                         borderWidth: 2,
                         borderColor: '#ffffff'
@@ -886,7 +758,7 @@
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    return ` ${context.label}: ${context.raw} тыс. ₽`;
+                                    return ` ${context.label}: ${context.raw.toLocaleString('ru-RU')} тыс. ₽`;
                                 }
                             }
                         }
@@ -896,6 +768,7 @@
         }
 
         function setPnlMode(mode) {
+            activePnlMode = mode;
             const data = pnlData[mode];
             const btnBefore = document.getElementById('btnPnlBefore');
             const btnAfter = document.getElementById('btnPnlAfter');
@@ -1053,86 +926,92 @@
             updateTariffTotals();
         }
 
+        function getSelectedOffer() {
+            const addons = Array.from(document.querySelectorAll('.addon-checkbox:checked'));
+            return {
+                name: currentTariff.name,
+                monthly: currentTariff.price.toLocaleString('ru-RU') + ' ₽',
+                addons: addons.map(addon => addon.dataset.name),
+                oneTime: addons.reduce((sum, addon) => sum + Number(addon.dataset.price), 0)
+            };
+        }
+
         function updateTariffTotals() {
-            const checkboxes = document.querySelectorAll('.addon-checkbox:checked');
-            let addonSum = 0;
-            let addonNames = [];
-
-            checkboxes.forEach(cb => {
-                addonSum += parseInt(cb.dataset.price, 10);
-                addonNames.push(cb.dataset.name);
-            });
-
-            const formattedMonthly = currentTariff.price.toLocaleString('ru-RU') + ' ₽';
-            document.getElementById('monthlyTotalDisplay').textContent = formattedMonthly;
-
-            const addonDisplay = document.getElementById('addonTotalDisplay');
-            if (addonSum > 0) {
-                addonDisplay.textContent = ` + ${addonSum.toLocaleString('ru-RU')} ₽ разово`;
-            } else {
-                addonDisplay.textContent = '';
-            }
-
-            const summaryText = addonNames.length > 0
-                ? `${currentTariff.name} + опции (${addonNames.join(', ')})`
-                : currentTariff.name;
-
-            document.getElementById('selectedConfigSummary').textContent = summaryText;
-            document.getElementById('selectedPlanInput').value = `${currentTariff.name.split(':')[0]} (${formattedMonthly}/мес${addonSum > 0 ? ' + ' + addonSum.toLocaleString('ru-RU') + ' ₽' : ''})`;
+            const offer = getSelectedOffer();
+            document.getElementById('monthlyTotalDisplay').textContent = offer.monthly;
+            document.getElementById('addonTotalDisplay').textContent = offer.oneTime
+                ? ` + ${offer.oneTime.toLocaleString('ru-RU')} ₽ разово`
+                : '';
+            document.getElementById('selectedConfigSummary').textContent = offer.addons.length
+                ? `${offer.name} + опции (${offer.addons.join(', ')})`
+                : offer.name;
         }
 
         document.querySelectorAll('.addon-checkbox').forEach(cb => {
             cb.addEventListener('change', updateTariffTotals);
         });
 
-        // --- 5. ФОРМА БРОНИРОВАНИЯ И МОДАЛЬНОЕ ОКНО ---
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('userName').value.trim();
-            const company = document.getElementById('companyName').value.trim();
-            const plan = document.getElementById('selectedPlanInput').value;
-
-            document.getElementById('modalMessage').textContent =
-                `${name}, мы зафиксировали заявку для компании «${company}» по формату «${plan}». Свяжемся с вами в течение 2 рабочих часов для выбора времени диагностической сессии.`;
-
-            const modal = document.getElementById('successModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            e.target.reset();
-            updateTariffTotals();
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('successModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Копирование резюме в буфер обмена (безопасный метод через execCommand)
-        function copySummaryToClipboard() {
-            const summary = `КП: Финансовый директор на аутсорсе для организаторов медицинских конгрессов и форумов.\nВыбранный формат: ${document.getElementById('selectedPlanInput').value}.\nПотенциал возврата чистой прибыли по расчету: ${document.getElementById('profitGainOut').textContent}.`;
-            const tempInput = document.createElement('textarea');
-            tempInput.value = summary;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                const toast = document.getElementById('toastNotification');
-                toast.classList.remove('hidden');
-                setTimeout(() => toast.classList.add('hidden'), 3000);
-            } catch (err) {
-                console.error('Ошибка копирования:', err);
+        let toastTimer;
+        async function copySummaryToClipboard() {
+            const offer = getSelectedOffer();
+            const lines = [
+                'КП: Финансовый директор на аутсорсе для организаторов медицинских конгрессов и форумов.',
+                `Выбранный формат: ${offer.name}.`,
+                `Ежемесячно: ${offer.monthly}.`
+            ];
+            if (offer.oneTime) {
+                lines.push(`Разовые опции: ${offer.addons.join(', ')} (${offer.oneTime.toLocaleString('ru-RU')} ₽).`);
             }
-            document.body.removeChild(tempInput);
+            lines.push(`Потенциал возврата чистой прибыли по расчету: ${document.getElementById('profitGainOut').textContent}.`);
+
+            const toast = document.getElementById('toastNotification');
+            try {
+                await navigator.clipboard.writeText(lines.join('\n'));
+                toast.textContent = 'Резюме коммерческого предложения скопировано в буфер обмена';
+            } catch (error) {
+                toast.textContent = 'Не удалось скопировать резюме. Проверьте разрешение на доступ к буферу обмена.';
+            }
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
-        // Инициализация при загрузке
-        window.addEventListener('DOMContentLoaded', () => {
-            updateCalculator();
-            initPnlChart();
-            selectRoadmapTab(1);
-            updateTariffTotals();
+        const menuButton = document.getElementById('siteMenuButton');
+        const siteNav = document.getElementById('siteNavigation');
+        function setMenuOpen(open) {
+            menuButton.setAttribute('aria-expanded', String(open));
+            siteNav.classList.toggle('hidden', !open);
+        }
+        menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+        siteNav.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenuOpen(false);
         });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                menuButton.focus();
+            }
+        });
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenuOpen(false));
+
+        selectRoadmapTab(1);
+        updateCalculator();
+        updateTariffTotals();
+
+        function startPnlChart() {
+            if (typeof Chart !== 'function') return;
+            try {
+                initPnlChart();
+                if (pnlChartInstance.ctx) document.getElementById('pnlChartFallback').classList.add('hidden');
+            } catch (error) {
+                console.warn('Не удалось построить график P&L:', error);
+            }
+        }
+        if (typeof Chart === 'function') {
+            startPnlChart();
+        } else {
+            document.getElementById('chartLibrary').addEventListener('load', startPnlChart, { once: true });
+        }
     </script>
 </body>
 </html>
